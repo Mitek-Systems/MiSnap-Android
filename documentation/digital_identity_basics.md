@@ -1,6 +1,6 @@
 # MiSnap SDK v5.14.0 Digital Identity Basics
 
-This page introduces Digital Identity: what it is, who takes part, and how a session works. Read it
+This page introduces Digital Identity: what it is, who takes part, and how a session works. Please read it
 before you follow the Digital Identity steps in your integration guide:
 
 * [Activity-based Integration Guide](./activity_integration_guide.md#digital-identity)
