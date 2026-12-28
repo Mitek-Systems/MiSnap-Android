@@ -25,6 +25,8 @@ android {
         }
     }
 
+    ndkVersion project.ndkVersion
+
     buildTypes {
         debug {
             versionNameSuffix ' debug'
@@ -79,6 +81,7 @@ dependencies {
     implementation "com.miteksystems.misnap:biometric:$misnapVersion"
     implementation "com.miteksystems.misnap:combined-nfc:$misnapVersion"
     implementation "com.miteksystems.misnap:classifier:$misnapVersion"
+    implementation "com.miteksystems.misnap:digital-identity:$misnapVersion"
     implementation project(':app-util')
 
     implementation fileTree(dir: 'libs', include: ['*.jar'])

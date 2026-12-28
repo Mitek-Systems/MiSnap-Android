@@ -1,4 +1,4 @@
-# MiSnap SDK v5.13.0 Customization Guide
+# MiSnap SDK v5.14.0 Customization Guide
 While many of the customization options mentioned in this guide may be applicable to other MiSnap integration types, this guide focuses on customization options for the [activity-based integration](./activity_integration_guide.md).
 
 # Table of Contents
@@ -53,6 +53,10 @@ While many of the customization options mentioned in this guide may be applicabl
 * [Voice Recording Screen](#voice-recording-screen)
     * [Customizing the ProgressTrackerView](#customizing-the-progresstrackerview)
     * [Adjusting the Session Timeout](#adjusting-the-session-timeout-1)
+* [Digital Identity Screen](#digital-identity-screen)
+    * [Providers Selection Screen](#providers-selection-screen)
+    * [Confirmation and Form Confirmation Screens](#confirmation-and-form-confirmation-screens)
+    * [Overriding Provider Field Labels](#overriding-provider-field-labels)
 * [Global Customizations](#global-customizations)
     * [Displaying a Confirmation Dialog on Exit](#displaying-a-confirmation-dialog-on-exit)
 * [Custom Screens](#custom-screens)
@@ -329,7 +333,7 @@ Note: Just like Documents, Barcode doesn't support analysis portrait + screen la
 
 ### Fragment-based integration
 
-Workflow fragments that support `handleOrientation` (including `HelpFragment` and `DocumentAnalysisFragment`, enabled by default in SDK navigation graphs) apply the same orientation handling. If `handleOrientation` is `false`, the **host activity** is responsible for orientation. See the [fragment integration guide](fragment_integration_guide.md).
+Workflow fragments that support `handleOrientation`, e.g. `HelpFragment` and `DocumentAnalysisFragment`, apply the same orientation handling. If `handleOrientation` is `false`, the **host activity** is responsible for orientation. See the [fragment integration guide](fragment_integration_guide.md).
 
 ## Analysis Screen
 Most of these customizations are applicable to Document, Barcode and Face sessions. Please see the in-code documentation for more details and other supported customization options for the `DocumentAnalysisFragment`, `BarcodeAnalysisFragment` and `FaceAnalysisFragment`.
@@ -672,6 +676,117 @@ workflow.add(
 
 Please see the in-code documentation for more details and other supported customization options for the `VoiceProcessorFragment`.
 
+## Digital Identity Screen
+This section covers customization options for the screens in a Digital Identity session.
+
+### Providers Selection Screen
+The providers selection screen lists available identity providers and can show a "Recently used" section. The following options can be set through the `MiSnapSettings.Workflow` object:
+
+* `maxRecentProviders`: maximum providers in the recently used section (default `4`). Set to `0` to hide the section.
+* `shouldShowSearchBox`: determines the visibility of the search box which allows users to search for providers or countries. 
+
+```kotlin
+MiSnapSettings(
+    MiSnapSettings.UseCase.DIGITAL_IDENTITY,
+    license
+).apply {
+    workflow.add(
+        getString(R.string.misnapWorkflowDigitalIdentityFlowDigitalIdentityProvidersFragmentLabel),
+        DigitalIdentityProvidersFragment.buildWorkflowSettings(
+            maxRecentProviders = 3,
+            shouldShowSearchBox = false
+        )
+    )
+}
+```
+
+Please see the in-code documentation for more details and other supported customization options for the `DigitalIdentityProvidersFragment`.
+
+When a provider has no logo, or its logo can't be displayed, the screen shows the provider's initials over a colored background instead. The background colors are taken in order from the `misnapWorkflowDigitalIdentityProviderLogoFallback1` to `misnapWorkflowDigitalIdentityProviderLogoFallback6` colors, and the initials use the `misnapWorkflowDigitalIdentityProviderLogoFallbackText` color. Override them in `values/colors.xml` and `values-night/colors.xml`, for example:
+
+```xml
+<resources>
+    <color name="misnapWorkflowDigitalIdentityProviderLogoFallback1">#D1E8FF</color>
+    <color name="misnapWorkflowDigitalIdentityProviderLogoFallbackText">#0B1F33</color>
+</resources>
+```
+
+> NOTE: To use more or fewer background colors, override the `misnapWorkflowDigitalIdentityProviderLogoFallbackColors` array resource with your own list of colors.
+
+### Confirmation and Form Confirmation Screens
+After the user picks a provider, one of these screens is shown:
+
+* The Form Confirmation screen (`DigitalIdentityProviderConfirmRequirementsFragment`) shows a form to collect the user data that the provider requires before the verification starts.
+* The Confirmation screen (`DigitalIdentityProviderConfirmFragment`) is a simple confirmation for providers that don't require any user data. It is shown as a bottom sheet on top of the providers list.
+
+Both screens show a close (X) control by default. Fragment-based hosts that already provide back navigation can hide it:
+
+* `shouldShowCloseButton` - when `false`, hides the in-screen close control. System back / sheet dismiss still work. Default `true`.
+
+```kotlin
+MiSnapSettings(
+    MiSnapSettings.UseCase.DIGITAL_IDENTITY,
+    license
+).apply {
+    workflow.add(
+        getString(R.string.misnapWorkflowDigitalIdentityFlowDigitalIdentityProviderConfirmRequirementsFragmentLabel),
+        DigitalIdentityProviderConfirmRequirementsFragment.buildWorkflowSettings(
+            shouldShowCloseButton = false
+        )
+    )
+    workflow.add(
+        getString(R.string.misnapWorkflowDigitalIdentityFlowDigitalIdentityProviderConfirmFragmentLabel),
+        DigitalIdentityProviderConfirmFragment.buildWorkflowSettings(
+            shouldShowCloseButton = false
+        )
+    )
+}
+```
+
+Please see the in-code documentation for more details on `DigitalIdentityProviderConfirmRequirementsFragment` and `DigitalIdentityProviderConfirmFragment`.
+
+### Overriding Provider Field Labels
+The `DigitalIdentityProviderConfirmRequirementsFragment` (Form Confirmation screen) takes the label and description of each field from your string resources when you define them. Otherwise, it uses the values from the providers catalog.
+
+Override a field label or description by defining a string resource whose name matches the formulas below.
+
+Resource name formulas (non-alphanumeric characters in `providerId` and `fieldKey` are replaced with `_`):
+* Name: `misnap_dynamic_keys_{providerId}_fields_{fieldKey}_name`
+* Description: `misnap_dynamic_keys_{providerId}_fields_{fieldKey}_description`
+
+Examples:
+
+```xml
+<!-- providerId=myprovider, fieldKey=email -->
+<string name="misnap_dynamic_keys_myprovider_fields_email_name">Account email</string>
+<string name="misnap_dynamic_keys_myprovider_fields_email_description">MyProvider account email in lowercase.</string>
+
+<!-- providerId=br-cpf, fieldKey=nationalIdentityNumber → sanitized tokens -->
+<string name="misnap_dynamic_keys_br_cpf_fields_nationalIdentityNumber_name">CPF</string>
+<string name="misnap_dynamic_keys_br_cpf_fields_nationalIdentityNumber_description">Brazilian CPF number.</string>
+```
+
+#### Resource shrinking
+These overrides are loaded via `Resources.getIdentifier`, so they are not referenced as `R.string.*`.
+The `workflow` module ships a keep file that merges into the consuming app (including when
+`workflow` is consumed as an AAR from Maven):
+
+`workflow/.../res/raw/misnap_workflow_keep.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/misnap_dynamic_keys_*" />
+```
+
+Integrators do **not** need to copy that keep rule into the app module for the default
+resource shrinker mode. If the app also defines keep / shrink attributes under `res/raw/`,
+use a **unique** filename (do not reuse `misnap_workflow_keep.xml`). A same-named raw resource
+in the app can override the library file and drop the SDK `tools:keep` rules.
+
+When the app sets `tools:shrinkMode="strict"`, the workflow keep file above is what retains
+`@string/misnap_dynamic_keys_*` overrides.
+
 ## Global Customizations
 Some of the configurations applied to the MiSnap SDK are shared between many screens or constrained to a specific MiSnap session flow, the available configurations and usage are described in this section.
 
@@ -690,7 +805,6 @@ MiSnapSettings(
 > NOTE: this configuration is only applicable for `Document` sessions.
 
 - - - -
-
 # Custom Screens
 The MiSnap SDK includes a full featured workflow to achieve the best experience out of the box, however, in situations where the customization needs are greater than what the SDK offers, it is possible to create your own UI/UX by building a custom `Fragment` and defining a custom `navgraph` resource to use it within the MiSnap SDK.
 
@@ -827,6 +941,13 @@ The following list is a collection of things to look out for while customizing t
   hintView.text = getHintMessage("My custom display text") // Set the text to display.
   ```
 For more details, refer to the documentation of the `HintView` class.
+
+* Digital Identity screens includes resources for screen readers. Override them in your app the same way as other MiSnap resources if you need custom announcements. For example, the clear-recent button content description:
+
+```xml
+<string name="misnapWorkflowDigitalIdentityProvidersFragmentClearRecentAccessibilityMessage">Clear recently used providers</string>
+```
+Look for other `misnapWorkflowDigitalIdentityProvidersFragment*Accessibility*` resources in the SDK to customize additional announcements.
 
 ## Views
 * When using a `GuideView` in a document analysis session, ensure that the drawable is:

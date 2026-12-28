@@ -1,0 +1,203 @@
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MiSnapDigitalIdentityWorkflowViewModel</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/jetbrains-mono.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<body>
+<div class="navigation-wrapper" id="navigation-wrapper">
+    <div id="leftToggler"><span class="icon-toggler"></span></div>
+    <div class="library-name">
+<a href="../../../index.html">
+<span>MiSnap SDK for Android</span>            </a>    </div>
+    <div>
+    </div>
+    <div class="pull-right d-flex">
+        <div class="filter-section" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active="" data-filter=":workflow:dokkaHtmlPartial/release">androidJvm</button>
+        </div>
+        <button id="theme-toggle-button"><span id="theme-toggle"></span></button>
+        <div id="searchBar"></div>
+    </div>
+</div>
+<div id="container">
+    <div id="leftColumn">
+        <div id="sideMenu"></div>
+    </div>
+    <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="workflow::com.miteksystems.misnap.workflow.fragment.digitalidentity/MiSnapDigitalIdentityWorkflowViewModel///PointingToDeclaration//1506957492">
+  <div class="breadcrumbs"><a href="../../index.html">workflow</a><span class="delimiter">/</span><a href="../index.html">com.miteksystems.misnap.workflow.fragment.digitalidentity</a><span class="delimiter">/</span><span class="current">MiSnapDigitalIdentityWorkflowViewModel</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Mi</span><wbr><span>Snap</span><wbr><span>Digital</span><wbr><span>Identity</span><wbr><span>Workflow</span><wbr><span>View</span><wbr><span><span>Model</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">MiSnapDigitalIdentityWorkflowViewModel</a> : <a href="https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModel.html">ViewModel</a></div><p class="paragraph">Activity-scoped ViewModel for digital identity sessions. This is a shared ViewModel among the out-of-the-box fragments involved in the digital identity flow in the default workflow. You should reach to this ViewModel only if combining custom fragments with out-of-the-box fragments in a single flow. Depending on the fragment you replace, you will have to set the different properties of this ViewModel for other fragments to correctly work.</p><p class="paragraph">Usage:</p><ol><li><p class="paragraph">Call <a href="initialize.html">initialize</a> to configure this ViewModel for a new digital identity session, during initialization, a <a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-mi-snap-digital-identity-controller/index.html">MiSnapDigitalIdentityController</a> is created and stored within the ViewModel, this controller instance is shared and should remain valid throughout the session. The created controller is available through <a href="digital-identity-controller.html">digitalIdentityController</a> and other fragments depend on it to be available. In the default workflow, the <a href="../-digital-identity-providers-fragment/index.html">DigitalIdentityProvidersFragment</a> handles the creation and setup of this controller.</p></li><li><p class="paragraph">Call <a href="set-provider-id.html">setProviderId</a> with a valid <a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-digital-identity-provider/id.html">com.miteksystems.misnap.digitalidentity.DigitalIdentityProvider.id</a> to indicate the provider to be used during the verification session, use <a href="get-provider-id.html">getProviderId</a> to recover the provider id and <a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-mi-snap-digital-identity-controller/get-provider.html">MiSnapDigitalIdentityController.getProvider</a> to recover the full <a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-digital-identity-provider/index.html">com.miteksystems.misnap.digitalidentity.DigitalIdentityProvider</a>. In the default workflow, the <a href="../-digital-identity-providers-fragment/index.html">DigitalIdentityProvidersFragment</a> handles the selection of the provider.</p></li><li><p class="paragraph">Call <a href="set-encrypted-payload.html">setEncryptedPayload</a> with the output from <a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-mi-snap-digital-identity-controller/get-verification-session-start-payload.html">MiSnapDigitalIdentityController.getVerificationSessionStartPayload</a> after collecting the user data input(if any) as per the provider's user data requirements. In the default workflow, the <a href="../-digital-identity-provider-confirm-fragment/index.html">DigitalIdentityProviderConfirmFragment</a> handles the creation and setup of the payload for providers that do not have any user data requirement while <a href="../-digital-identity-provider-confirm-requirements-fragment/index.html">DigitalIdentityProviderConfirmRequirementsFragment</a> handles it for providers that require user data input collection.</p></li><li><p class="paragraph">Call <a href="clear-session-state.html">clearSessionState</a> to clear this ViewModel's session state.</p></li></ol></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,FUNCTION,PROPERTY">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="">Constructors</h2>
+        <div class="table"><a data-name="-288973277%2FConstructors%2F1506957492" anchor-label="MiSnapDigitalIdentityWorkflowViewModel" id="-288973277%2FConstructors%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-togglable="CONSTRUCTOR" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mi-snap-digital-identity-workflow-view-model.html"><span>Mi</span><wbr><span>Snap</span><wbr><span>Digital</span><wbr><span>Identity</span><wbr><span>Workflow</span><wbr><span>View</span><wbr><span><span>Model</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-288973277%2FConstructors%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="-1456363366%2FFunctions%2F1506957492" anchor-label="clearSessionState" id="-1456363366%2FFunctions%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear-session-state.html"><span>clear</span><wbr><span>Session</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1456363366%2FFunctions%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="clear-session-state.html"><span class="token function">clearSessionState</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Clears this ViewModel's state. After this call, you must call <a href="initialize.html">initialize</a> to have a ViewModel ready for a new digital identity session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-480998846%2FFunctions%2F1506957492" anchor-label="getEncryptedPayload" id="-480998846%2FFunctions%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-encrypted-payload.html"><span>get</span><wbr><span>Encrypted</span><wbr><span><span>Payload</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-480998846%2FFunctions%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="get-encrypted-payload.html"><span class="token function">getEncryptedPayload</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Gets the encrypted start verification session payload used as partial input for the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-975746048%2FFunctions%2F1506957492" anchor-label="getProviderId" id="-975746048%2FFunctions%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-provider-id.html"><span>get</span><wbr><span>Provider</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-975746048%2FFunctions%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="get-provider-id.html"><span class="token function">getProviderId</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Gets the ID of the provider selected for this session, or null if none yet.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2116479177%2FFunctions%2F1506957492" anchor-label="initialize" id="-2116479177%2FFunctions%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="initialize.html"><span><span>initialize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2116479177%2FFunctions%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="initialize.html"><span class="token function">initialize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter ">settings<span class="token operator">: </span><a href="../../../core/com.miteksystems.misnap.core/-mi-snap-settings/index.html">MiSnapSettings</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-mi-snap-digital-identity-controller/-create-result/-failure/index.html">MiSnapDigitalIdentityController.CreateResult.Failure</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Initializes this viewmodel for a digital identity verification session creating and setting the shared <a href="digital-identity-controller.html">digitalIdentityController</a> for common usage among digital identity fragments. This method should be called once per digital identity session setup, repeated calls to this method are no-op.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1226190350%2FFunctions%2F1506957492" anchor-label="setEncryptedPayload" id="1226190350%2FFunctions%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-encrypted-payload.html"><span>set</span><wbr><span>Encrypted</span><wbr><span><span>Payload</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1226190350%2FFunctions%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="set-encrypted-payload.html"><span class="token function">setEncryptedPayload</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">encryptedPayload<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the encrypted start verification session payload used as partial input for the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API to be used throughout the digital identity verification session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1225107984%2FFunctions%2F1506957492" anchor-label="setProviderId" id="1225107984%2FFunctions%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-provider-id.html"><span>set</span><wbr><span>Provider</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1225107984%2FFunctions%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="set-provider-id.html"><span class="token function">setProviderId</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">providerId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the <a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-digital-identity-provider/id.html">com.miteksystems.misnap.digitalidentity.DigitalIdentityProvider.id</a> for a selected provider to be used throughout the digital identity verification session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="">Properties</h2>
+        <div class="table"><a data-name="-18385360%2FProperties%2F1506957492" anchor-label="digitalIdentityController" id="-18385360%2FProperties%2F1506957492" data-filterable-set=":workflow:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":workflow:dokkaHtmlPartial/release" data-filterable-set=":workflow:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="digital-identity-controller.html"><span>digital</span><wbr><span>Identity</span><wbr><span><span>Controller</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-18385360%2FProperties%2F1506957492"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":workflow:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="digital-identity-controller.html">digitalIdentityController</a><span class="token operator">: </span><a href="../../../digital-identity-core/com.miteksystems.misnap.digitalidentity/-mi-snap-digital-identity-controller/index.html">MiSnapDigitalIdentityController</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The controller created by <a href="initialize.html">initialize</a>, or null before a successful initialize.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="footer">
+        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
+      </div>
+    </div>
+</div>
+</body>
+</html>
+

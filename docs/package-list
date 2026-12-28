@@ -16,6 +16,8 @@ module:core
 com.miteksystems.misnap.core
 com.miteksystems.misnap.core.internal
 com.miteksystems.misnap.core.serverconnection
+module:digital-identity-core
+com.miteksystems.misnap.digitalidentity
 module:document-analysis
 com.miteksystems.misnap.document
 module:document-classifier
@@ -33,5 +35,6 @@ com.miteksystems.misnap.voice
 module:workflow
 com.miteksystems.misnap.workflow
 com.miteksystems.misnap.workflow.fragment
+com.miteksystems.misnap.workflow.fragment.digitalidentity
 com.miteksystems.misnap.workflow.util
 com.miteksystems.misnap.workflow.view

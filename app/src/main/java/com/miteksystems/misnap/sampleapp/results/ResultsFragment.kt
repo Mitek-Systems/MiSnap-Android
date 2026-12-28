@@ -89,6 +89,12 @@ class ResultsFragment : Fragment(R.layout.fragment_results_root) {
                                 requireContext()
                             )
                         }
+                        is MiSnapFinalResult.DigitalIdentitySession -> {
+                            ResultsUtil.getUseCaseName(
+                                misnapResult.misnapMibiData.mibiData,
+                                requireContext()
+                            )
+                        }
                     }
                 }
 

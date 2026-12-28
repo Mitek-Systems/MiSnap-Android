@@ -423,6 +423,7 @@ class DemoFragment : Fragment(R.layout.fragment_demo) {
             MiSnapSettings.UseCase.BARCODE -> {
                 settings.analysis.barcode.trigger != null
             }
+            MiSnapSettings.UseCase.DIGITAL_IDENTITY -> true
             else -> {
                 settings.analysis.document.trigger != null
             }

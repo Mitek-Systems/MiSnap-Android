@@ -487,4 +487,39 @@
         <include layout="@layout/analysis_settings" />
     </LinearLayout>
 
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/documentSettingsEnableAiBasedRts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/misnapSampleAppLayoutVerticalMargin"
+        android:checked="false"
+        android:text="@string/misnapSampleAppSettingsDocumentEnableAiBasedRtsBoxLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/analysisSettings" />
+
+    <LinearLayout
+        android:id="@+id/documentSettingsAiBasedRtsPayloadSizeContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/documentSettingsEnableAiBasedRts">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/misnapSampleAppSettingsDocumentAiBasedRtsPayloadSizeLabel" />
+
+        <Spinner
+            android:id="@+id/documentSettingsAiBasedRtsPayloadSizeSpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:entries="@array/aiBasedRtsPayloadSizeArray" />
+
+    </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

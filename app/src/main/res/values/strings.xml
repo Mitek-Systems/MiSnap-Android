@@ -106,6 +106,10 @@
     <string name="misnapSampleAppSettingsDocumentRedactOptionalDataLabel" translatable="false">Redact Optional Data</string>
     <string name="misnapSampleAppSettingsShouldEnableFocusFinalFrame" translatable="false">Enable Focus Before Final Frame</string>
     <string name="misnapSampleAppSettingsDocumentPrioritizeExtractionOverImageQualityLabel" translatable="false">Prioritize Document Extraction Over Image Quality</string>
+    <string name="misnapSampleAppSettingsDocumentEnableAiBasedRtsBoxLabel" translatable="false">Enable AI-Based RTS</string>
+    <string name="misnapSampleAppSettingsDocumentAiBasedRtsPayloadSizeLabel" translatable="false">AI-Based RTS Payload Size</string>
+    <string name="misnapSampleAppSettingsBarcodeEnableAiBasedRtsBoxLabel" translatable="false">Enable AI-Based RTS</string>
+    <string name="misnapSampleAppSettingsBarcodeAiBasedRtsPayloadSizeLabel" translatable="false">AI-Based RTS Payload Size</string>
     <string name="misnapSampleAppSettingsDocumentClassificationLabel" translatable="false">Enable Document Classification</string>
     <string name="misnapSampleAppSettingsDocumentGeographyLabel" translatable="false">Geography</string>
     <string name="misnapSampleAppSettingsAnalysisDeviceMotionSensitivityLabel" translatable="false">Device Motion Sensitivity</string>

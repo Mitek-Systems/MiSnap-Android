@@ -201,7 +201,7 @@ class ResultsContentFragment : Fragment(R.layout.fragment_result_content) {
                                     )
                                 } else {
                                     adapter.addView(
-                                        ViewUtil.getMiBiDataView(misnapResult.misnapMibiData.mibiData, requireContext()),
+                                        ViewUtil.getRichJsonFormatDataView(misnapResult.misnapMibiData.mibiData, requireContext()),
                                         getString(R.string.misnapAppUtilResultsMibiTabTitle)
                                     )
                                 }
@@ -227,7 +227,7 @@ class ResultsContentFragment : Fragment(R.layout.fragment_result_content) {
                                                 getString(R.string.misnapAppUtilResultsVoiceAudioTabTitle)
                                             )
                                             adapter.addView(
-                                                ViewUtil.getMiBiDataView(
+                                                ViewUtil.getRichJsonFormatDataView(
                                                     misnapResult.misnapMibiData[index].mibiData,
                                                     requireContext()
                                                 ),
@@ -259,6 +259,10 @@ class ResultsContentFragment : Fragment(R.layout.fragment_result_content) {
                                     )
                                 }
                             }
+
+                            is MiSnapFinalResult.DigitalIdentitySession -> {
+                                // Informational only
+                            }
                         }
                     }
 
@@ -272,7 +276,7 @@ class ResultsContentFragment : Fragment(R.layout.fragment_result_content) {
                             getString(R.string.misnapAppUtilResultsErrorTabTitle)
                         )
                         adapter.addView(
-                            ViewUtil.getMiBiDataView(
+                            ViewUtil.getRichJsonFormatDataView(
                                 miSnapWorkflowStepResult.errorResult.misnapMibiData.mibiData,
                                 requireContext()
                             ),

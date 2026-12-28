@@ -1,4 +1,4 @@
-# MiSnap SDK v5.13.0 for Android
+# MiSnap SDK v5.14.0 for Android
 Mitek MiSnap™ is a patented mobile-capture SDK that enables an intuitive user experience and instant capture of quality images. It all starts with the quality of the image.
 
 # Table of Contents
@@ -64,12 +64,13 @@ All sizes are download sizes for the `arm64-v8a` architecture.
 <!-- SIZE_TABLE_START -->
 | Use Case                         | Download Size (MiB) | 
 | :------------------------------- | ------------------: |
-| Document                         | 6.84                |
-| Document and Barcode             | 8.08                |
-| Document and Biometric           | 14.85               |
-| Document, Barcode, and Biometric | 16.1                |
-| Document, Biometric, and NFC     | 19.89               |
-| Document Classification          | 14.94               |
+| Document                         | 7.0                 | 
+| Document and Barcode             | 8.24                | 
+| Document and Biometric           | 15.02               | 
+| Document, Barcode, and Biometric | 16.26               | 
+| Document, Biometric, and NFC     | 20.06               | 
+| Digital Identity                 | 4.92                | 
+| Document Classification          | 15.1                | 
 <!-- SIZE_TABLE_END -->
 
 Please see [this page](documentation/download_sizes.md) for the in-depth size tables.
@@ -101,6 +102,7 @@ The following features require a license key to work:
 * On Device Extraction
 * Generic Document Session
 * Enhanced Manual Mode
+* Digital Identity
 
 Please follow the appropriate [Integration Guide](#integration-guides) and the code samples for information on how to pass a license to the SDK.
 
@@ -241,6 +243,25 @@ The `video recording` feature requires no frame processing therefore optional da
 
 ### What device info is collected when using `DeviceInfoUtil`?
 It's publicly available non-PII device properties exposed by the Android APIs along with a unique Mitek-specific ID. Note, an ID is unique for every application that has this SDK integrated and its sole purpose is tying a device along with biometrics (face and/or voice) in Mitek server products, i.e. it's impossible to use it to track any user activity for purposes of creating a user profile for advertisement and/or malicious activities.
+
+### Do I need a backend for Digital Identity?
+Yes. The MiSnap SDK stays offline. Your app (through your backend) loads the providers catalog,
+posts Start, polls the session, and calls User Info. See
+[Digital Identity Basics](documentation/digital_identity_basics.md) for how a session works.
+
+### Which Digital Identity providers are supported?
+That depends on the catalog your backend receives from the Mitek Identity Cloud API. Contact Mitek to get further providers information.
+
+### Can Digital Identity be used in a combined workflow?
+Yes. A Digital Identity session is designed to verify the user on its own, with their identity
+provider. If you also need other steps, for example a selfie session, you can still add Digital
+Identity as one step of a combined workflow. See
+`examples/advanced/CombinedWorkflowIntegrationActivity.kt` for a combined workflow example.
+
+> NOTE: In a combined workflow you still need to fully configure Digital Identity session, see 
+> [Activity](documentation/activity_integration_guide.md#digital-identity) and
+[Fragment](documentation/fragment_integration_guide.md#digital-identity)
+
 
 ### Does MiSnap support code obfuscation?
 Yes. MiSnap supports code obfuscation using the standard `Android R8/ProGuard` toolchain and includes

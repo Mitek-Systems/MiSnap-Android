@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Names follow misnap_dynamic_keys_{providerId}_fields_{fieldKey}_{name|description} pattern.
+-->
+<resources>
+    <string name="misnap_dynamic_keys_myprovider_fields_email_name" translatable="false">Account email</string>
+    <string name="misnap_dynamic_keys_myprovider_fields_email_description" translatable="false">MyProvider account email in lowercase.</string>
+</resources>

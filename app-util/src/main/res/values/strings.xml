@@ -24,6 +24,26 @@
     <string name="misnapAppUtilVoiceInputFormatErrorMessage" translatable="false">Error Unsupported Input Format</string>
     <string name="misnapAppUtilVoiceMicrophoneMutedErrorMessage" translatable="false">Error UnMuting microphone</string>
     <string name="misnapAppUtilVoiceMissingRequirementErrorMessage" translatable="false">Missing Flow / Verification Phrase</string>
+    <string name="misnapAppUtilDigitalIdentityMissingProvidersErrorMessage" translatable="false">Provider list missing</string>
+    <string name="misnapAppUtilDigitalIdentityProvidersParsingErrorMessage" translatable="false">Provider list parsing failed</string>
+    <string name="misnapAppUtilDigitalIdentityInvalidProvidersErrorMessage" translatable="false">Invalid provider list</string>
+    <string name="misnapAppUtilDigitalIdentityEmptyProvidersErrorMessage" translatable="false">Provider list is empty</string>
+    <string name="misnapAppUtilDigitalIdentityRedirectUriMissingErrorMessage" translatable="false">Redirect URI is missing</string>
+    <string name="misnapAppUtilDigitalIdentityRedirectUriInvalidErrorMessage" translatable="false">Redirect URI is invalid</string>
+    <string name="misnapAppUtilDigitalIdentityLibraryLoadErrorMessage" translatable="false">Digital identity library failed to load</string>
+    <string name="misnapAppUtilDigitalIdentityControllerMissingErrorMessage" translatable="false">Digital identity controller is missing</string>
+    <string name="misnapAppUtilDigitalIdentityProviderNotFoundErrorMessage" translatable="false">Provider not found</string>
+    <string name="misnapAppUtilDigitalIdentityProviderNotSupportedErrorMessage" translatable="false">Provider is not supported with current settings</string>
+    <string name="misnapAppUtilDigitalIdentitySessionStartFailureErrorMessage" translatable="false">Session failed to start</string>
+    <string name="misnapAppUtilDigitalIdentityEncryptionFailedErrorMessage" translatable="false">Session input encryption failed</string>
+    <string name="misnapAppUtilDigitalIdentityStartVerificationHandlerMissingErrorMessage" translatable="false">Digital identity start verification handler is missing</string>
+    <string name="misnapAppUtilDigitalIdentityOnVerificationStartedMissingErrorMessage" translatable="false">Digital identity verification started callback is missing</string>
+    <string name="misnapAppUtilDigitalIdentityStartVerificationFailedErrorMessage" translatable="false">Digital identity start verification failed</string>
+    <string name="misnapAppUtilDigitalIdentityStartVerificationTimeoutErrorMessage" translatable="false">Digital identity start verification timed out</string>
+    <string name="misnapAppUtilDigitalIdentitySessionDataInvalidJsonErrorMessage" translatable="false">Digital identity session data JSON is invalid</string>
+    <string name="misnapAppUtilDigitalIdentitySessionDataInvalidPayloadErrorMessage" translatable="false">Digital identity session data payload is invalid</string>
+    <string name="misnapAppUtilDigitalIdentitySessionDataUnsupportedFlowTypeErrorMessage" translatable="false">Digital identity flow type is unsupported</string>
+    <string name="misnapAppUtilDigitalIdentitySessionDataMissingFlowDetailsErrorMessage" translatable="false">Digital identity flow details are missing</string>
     <string name="misnapAppUtilCancelledErrorMessage" translatable="false">Session Cancelled</string>
     <string name="misnapAppUtilCombinedWorkflowCancelledErrorMessage" translatable="false">Session Cancelled</string>
     <string name="misnapAppUtilCombinedWorkflowSkippedStepErrorMessage" translatable="false">Skipped Workflow Step</string>
@@ -45,6 +65,7 @@
     <string name="misnapAppUtilResultsUseCaseFaceTabTitle" translatable="false">Face</string>
     <string name="misnapAppUtilResultsUseCaseNfcTabTitle" translatable="false">NFC</string>
     <string name="misnapAppUtilResultsUseCaseVoiceTabTitle" translatable="false">Voice</string>
+    <string name="misnapAppUtilResultsUseCaseDigitalIdentityTabTitle" translatable="false">Digital Identity</string>
     <string name="misnapAppUtilResultsUseCaseUnknownTabTitle" translatable="false">Unknown</string>
 
     <string name="misnapAppUtilResultsFrameTabTitle" translatable="false">Final Frame</string>
@@ -55,6 +76,7 @@
     <string name="misnapAppUtilResultsBarcodeTabTitle" translatable="false">Barcode Results</string>
     <string name="misnapAppUtilResultsWarningsTabTitle" translatable="false">Warnings</string>
     <string name="misnapAppUtilResultsMibiTabTitle" translatable="false">MiBi</string>
+    <string name="misnapAppUtilResultsDigitalIdentityTabTitle" translatable="false">Digital Identity Result</string>
     <string name="misnapAppUtilResultsErrorTabTitle" translatable="false">Error</string>
     <string name="misnapAppUtilResultsNfcResultsTabTitle" translatable="false">NFC Results</string>
     <string name="misnapAppUtilResultsVoiceAudioTabTitle" translatable="false">Recorded Audio</string>
@@ -67,6 +89,7 @@
     <string name="misnapAppUtilResultsServerResultErrorTabTitle" translatable="false">Error</string>
     <string name="misnapAppUtilResultsServerResultErrorMessage" translatable="false">An error has occurred and the request couldn\'t be processed.</string>
     <string name="misnapAppUtilResultsServerResultSummaryTabTitle" translatable="false">Summary</string>
+    <string name="misnapAppUtilResultsServerResultResultsTabTitle" translatable="false">Results</string>
     <string name="misnapAppUtilResultsServerResultExtractedDataTabTitle" translatable="false">Extracted Data</string>
     <string name="misnapAppUtilResultsServerResultFindingsTabTitle" translatable="false">Findings</string>
 
@@ -210,7 +233,7 @@
     <string name="misnapAppUtilResultsFinalFrameDimensions" translatable="false">Image Dimensions: %1$s</string>
 
     <string name="misnapAppUtilResultsMibiCopyButtonLabel" translatable="false">Copy Contents</string>
-    <string name="misnapAppUtilResultsMibiCopySuccessMessage" translatable="false">MiBi data copied to clipboard</string>
+    <string name="misnapAppUtilResultsMibiCopySuccessMessage" translatable="false">JSON data copied to clipboard</string>
     <string name="misnapAppUtilResultsMibiCopyFailureMessage" translatable="false">Please select and copy manually</string>
     <string name="misnapAppUtilResultsMibiDataNotFound" translatable="false">Unable to read MiBI from EXIF Tag</string>
 

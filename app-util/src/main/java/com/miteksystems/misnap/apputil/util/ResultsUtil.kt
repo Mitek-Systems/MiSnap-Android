@@ -58,6 +58,10 @@ object ResultsUtil {
                 MiSnapSettings.UseCase.VOICE -> {
                     context.getString(R.string.misnapAppUtilResultsUseCaseVoiceTabTitle)
                 }
+
+                MiSnapSettings.UseCase.DIGITAL_IDENTITY -> {
+                    context.getString(R.string.misnapAppUtilResultsUseCaseDigitalIdentityTabTitle)
+                }
             }
         } catch (e: JSONException) {
             context.getString(R.string.misnapAppUtilResultsUseCaseUnknownTabTitle)
@@ -122,6 +126,46 @@ object ResultsUtil {
             is MiSnapWorkflowError.Voice.InputFormat -> R.string.misnapAppUtilVoiceInputFormatErrorMessage
             is MiSnapWorkflowError.Voice.MicrophoneMuted -> R.string.misnapAppUtilVoiceMicrophoneMutedErrorMessage
             is MiSnapWorkflowError.Voice.MissingRequirement -> R.string.misnapAppUtilVoiceMissingRequirementErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.MissingProviders ->
+                R.string.misnapAppUtilDigitalIdentityMissingProvidersErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.ProvidersParsing ->
+                R.string.misnapAppUtilDigitalIdentityProvidersParsingErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.InvalidProviders ->
+                R.string.misnapAppUtilDigitalIdentityInvalidProvidersErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.EmptyProviders ->
+                R.string.misnapAppUtilDigitalIdentityEmptyProvidersErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.MissingRedirectUri ->
+                R.string.misnapAppUtilDigitalIdentityRedirectUriMissingErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.InvalidRedirectUri ->
+                R.string.misnapAppUtilDigitalIdentityRedirectUriInvalidErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.LibraryLoad ->
+                R.string.misnapAppUtilDigitalIdentityLibraryLoadErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.ControllerMissing ->
+                R.string.misnapAppUtilDigitalIdentityControllerMissingErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.ProviderNotFound ->
+                R.string.misnapAppUtilDigitalIdentityProviderNotFoundErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.ProviderNotSupported ->
+                R.string.misnapAppUtilDigitalIdentityProviderNotSupportedErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.StartSessionFailure ->
+                R.string.misnapAppUtilDigitalIdentitySessionStartFailureErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.EncryptionFailed ->
+                R.string.misnapAppUtilDigitalIdentityEncryptionFailedErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.StartVerificationHandlerMissing ->
+                R.string.misnapAppUtilDigitalIdentityStartVerificationHandlerMissingErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.OnVerificationStartedMissing ->
+                R.string.misnapAppUtilDigitalIdentityOnVerificationStartedMissingErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.StartVerificationFailed ->
+                R.string.misnapAppUtilDigitalIdentityStartVerificationFailedErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.StartVerificationTimeout ->
+                R.string.misnapAppUtilDigitalIdentityStartVerificationTimeoutErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.SessionDataInvalidJson ->
+                R.string.misnapAppUtilDigitalIdentitySessionDataInvalidJsonErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.SessionDataInvalidPayload ->
+                R.string.misnapAppUtilDigitalIdentitySessionDataInvalidPayloadErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.SessionDataUnsupportedFlowType ->
+                R.string.misnapAppUtilDigitalIdentitySessionDataUnsupportedFlowTypeErrorMessage
+            is MiSnapWorkflowError.DigitalIdentity.SessionDataMissingFlowDetails ->
+                R.string.misnapAppUtilDigitalIdentitySessionDataMissingFlowDetailsErrorMessage
         }
 
     fun getImageTypeMessageId(imageType: String) =

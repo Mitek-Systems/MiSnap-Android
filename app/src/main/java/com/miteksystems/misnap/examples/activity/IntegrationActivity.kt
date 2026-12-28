@@ -156,6 +156,13 @@ class IntegrationActivity : AppCompatActivity() {
                                 val wavAudioListBytes = result.voiceSamples
                                 val rtsList = result.rts
                             }
+                            is MiSnapFinalResult.DigitalIdentitySession -> {
+                                /**
+                                 * Recover the session data from the results.
+                                 * Please see [MiSnapFinalResult.DigitalIdentitySession] for more information on the available data.
+                                 */
+                                val mibiData = result.misnapMibiData
+                            }
                         }
                     }
                     is MiSnapWorkflowStep.Result.Error -> {

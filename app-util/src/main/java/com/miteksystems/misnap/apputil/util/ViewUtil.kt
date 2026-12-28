@@ -517,9 +517,13 @@ object ViewUtil {
             }
         }
 
+    /**
+     * Extracts MIBI JSON from a JPEG EXIF user comment and renders it with
+     * [getRichJsonFormatDataView].
+     */
     fun getMiBiDataView(jpeg: ByteArray, context: Context): View {
         ExifUtil.readExifTag(jpeg, ExifTagConstants.EXIF_TAG_USER_COMMENT)?.let {
-            return getMiBiDataView(it, context)
+            return getRichJsonFormatDataView(it, context)
         }
 
         //Return a generic text if mibi can't be parsedd
@@ -529,7 +533,10 @@ object ViewUtil {
         )
     }
 
-    fun getMiBiDataView(mibiData: String, context: Context) =
+    /**
+     * Renders [jsonData] with copy-to-clipboard and a formatted JSON tree view.
+     */
+    fun getRichJsonFormatDataView(jsonData: String, context: Context) =
         LinearLayout(context).apply {
             layoutParams = ViewGroup.MarginLayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -540,7 +547,7 @@ object ViewUtil {
             addView(
                 getCopyToClipboardButton(
                     context,
-                    mibiData,
+                    jsonData,
                     context.getString(R.string.misnapAppUtilResultsMibiCopyButtonLabel),
                     context.getString(R.string.misnapAppUtilResultsMibiCopySuccessMessage),
                     context.getString(R.string.misnapAppUtilResultsMibiCopyFailureMessage)
@@ -549,7 +556,7 @@ object ViewUtil {
 
             addView(JsonView(context).apply {
                 isVerticalScrollBarEnabled = true
-                this.setJson(mibiData)
+                this.setJson(jsonData)
             })
         }
 

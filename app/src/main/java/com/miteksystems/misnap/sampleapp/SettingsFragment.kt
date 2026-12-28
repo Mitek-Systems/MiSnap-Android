@@ -436,6 +436,14 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_root) {
 
                 document.redactOptionalData = it.documentSettingsRedactOptionalData.isChecked
 
+                //Also propagate the settings to the advanced settings for querying camera support
+                settings.camera.advanced.configureForAiBasedRts =
+                    it.documentSettingsEnableAiBasedRts.isChecked
+
+                enableAiBasedRts = it.documentSettingsEnableAiBasedRts.isChecked
+                aiBasedRts.payloadSize =
+                    getAiBasedRtsPayloadSizeAt(it.documentSettingsAiBasedRtsPayloadSizeSpinner.selectedItemPosition)
+
                 document.enableDocumentClassification =
                     it.documentSettingsEnableClassification.isChecked
 
@@ -549,15 +557,30 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_root) {
     }
 
     private fun applyBarcodeTabUiInputToSettings(settings: MiSnapSettings) {
-        settings.analysis.barcode.apply {
+        settings.analysis.apply {
             barcodeSettingsBinding?.let {
-                trigger =
+                barcode.trigger =
                     getBarcodeTriggerAt(it.barcodeSettingsTriggerSpinner.selectedItemPosition)
-                type = it.getBarcodeTypeFromCheckboxes()
-                scanSpeed =
+                barcode.type = it.getBarcodeTypeFromCheckboxes()
+                barcode.scanSpeed =
                     getBarcodeScanSpeedAt(it.barcodeSettingsScanSpeedSpinner.selectedItemPosition)
-                orientation =
+                barcode.orientation =
                     getBarcodeOrientationAt(it.barcodeSettingsOrientationSpinner.selectedItemPosition)
+
+                /**
+                 * Session-level AI-Based RTS is owned by the Document tab for document use cases.
+                 * Only apply these values from the Barcode tab when the use case is BARCODE.
+                 */
+                if (settings.useCase == MiSnapSettings.UseCase.BARCODE) {
+                    settings.camera.advanced.configureForAiBasedRts =
+                        it.barcodeSettingsEnableAiBasedRts.isChecked
+
+                    enableAiBasedRts = it.barcodeSettingsEnableAiBasedRts.isChecked
+                    aiBasedRts.payloadSize =
+                        getAiBasedRtsPayloadSizeAt(
+                            it.barcodeSettingsAiBasedRtsPayloadSizeSpinner.selectedItemPosition
+                        )
+                }
             }
         }
     }
@@ -1142,6 +1165,15 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_root) {
             it.documentSettingsRedactOptionalData.isChecked =
                 settings.analysis.document.shouldRedactOptionalData()
 
+            it.documentSettingsEnableAiBasedRts.isChecked =
+                settings.analysis.shouldEnableAiBasedRts(settings.useCase)
+
+            it.documentSettingsAiBasedRtsPayloadSizeSpinner.setSelection(
+                getAiBasedRtsPayloadSizeSpinnerIndex(
+                    settings.analysis.aiBasedRts.resolvePayloadSize(settings.useCase)
+                )
+            )
+
             it.documentSettingsEnableClassification.isChecked =
                 settings.analysis.document.shouldEnableDocumentClassification()
 
@@ -1320,6 +1352,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_root) {
             it.setBarcodeTypeCheckboxesEnabled(isBarcodeUseCase)
             it.barcodeSettingsScanSpeedSpinner.isEnabled = isBarcodeUseCase
             it.barcodeSettingsOrientationSpinner.isEnabled = isBarcodeUseCase
+            // Session-level AI-Based RTS: editable only for BARCODE; Document tab owns it otherwise.
+            it.barcodeSettingsEnableAiBasedRts.isEnabled = isBarcodeUseCase
+            it.barcodeSettingsAiBasedRtsPayloadSizeSpinner.isEnabled = isBarcodeUseCase
 
             if (settings.analysis.barcode.trigger == MiSnapSettings.Analysis.Barcode.Trigger.MANUAL) {
                 it.barcodeSettingsTriggerSpinner.setSelection(MiSnapSettings.Analysis.Barcode.Trigger.MANUAL.ordinal)
@@ -1337,6 +1372,15 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_root) {
                 it.barcodeSettingsOrientationSpinner.setSelection(barcodeOrientation.ordinal)
             }
                 ?: it.barcodeSettingsOrientationSpinner.setSelection(MiSnapSettings.Analysis.Barcode.Orientation.default().ordinal)
+
+            it.barcodeSettingsEnableAiBasedRts.isChecked =
+                settings.analysis.shouldEnableAiBasedRts(settings.useCase)
+
+            it.barcodeSettingsAiBasedRtsPayloadSizeSpinner.setSelection(
+                getAiBasedRtsPayloadSizeSpinnerIndex(
+                    settings.analysis.aiBasedRts.resolvePayloadSize(settings.useCase)
+                )
+            )
         }
     }
 
@@ -1403,7 +1447,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings_root) {
 
             //Set the AI-Based RTS preference from the settings, or the default value
             it.faceSettingsAiBasedRtsPayloadSizeSpinner.setSelection(
-                getAiBasedRtsPayloadSizeSpinnerIndex(settings.analysis.aiBasedRts.resolvePayloadSize())
+                getAiBasedRtsPayloadSizeSpinnerIndex(
+                    settings.analysis.aiBasedRts.resolvePayloadSize(settings.useCase)
+                )
             )
 
             it.analysisSettings.findViewById<Spinner>(R.id.analysisSettingsDeviceMotionSensitivitySpinner)

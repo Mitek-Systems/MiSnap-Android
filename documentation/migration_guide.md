@@ -1,4 +1,27 @@
-# MiSnap SDK v5.13.0 Migration Guide
+# MiSnap SDK v5.14.0 Migration Guide
+
+## Upgrading the MiSnap SDK from v5.13.0 to v5.14.0
+
+### API Changes
+
+New enum values and sealed subtypes were added. Handle those cases to prevent compilation errors:
+
+* `MiSnapSettings.UseCase.DIGITAL_IDENTITY`
+* `MiSnapFinalResult.DigitalIdentitySession`
+* `MiSnapWorkflowError.DigitalIdentity` (and its subtypes)
+* `MiSnapTransactionResult.DigitalIdentityResult`
+* `NavigationAction.DigitalIdentityProviders`, `NavigationAction.DigitalIdentityConfirm`, and
+  `NavigationAction.NavigateDigitalIdentitySession` (only if you handle
+  `MiSnapWorkflowViewModel.navigationErrors` in a Fragment Transactions integration)
+
+### Dependency Changes
+
+`workflow` now has a new `api` dependency on `androidx.browser:browser` (1.8.0). Apps that use
+`workflow` get it transitively.
+
+* If your app does not declare `androidx.browser` itself, no action is needed.
+* If your app declares an older `androidx.browser` version, Gradle resolves it to 1.8.0. Update your
+  declaration to 1.8.0 or later (or remove it), and retest any feature in your app that uses this dependency.
 
 ## Upgrading the MiSnap SDK from v5.12.1 to v5.13.0
 

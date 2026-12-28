@@ -1,0 +1,242 @@
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MiSnapDigitalIdentityBridge</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script src="https://unpkg.com/kotlin-playground@1"></script><script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/jetbrains-mono.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<body>
+<div class="navigation-wrapper" id="navigation-wrapper">
+    <div id="leftToggler"><span class="icon-toggler"></span></div>
+    <div class="library-name">
+<a href="../../../index.html">
+<span>MiSnap SDK for Android</span>            </a>    </div>
+    <div>
+    </div>
+    <div class="pull-right d-flex">
+        <div class="filter-section" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active="" data-filter=":digital-identity-core:dokkaHtmlPartial/release">androidJvm</button>
+        </div>
+        <button id="theme-toggle-button"><span id="theme-toggle"></span></button>
+        <div id="searchBar"></div>
+    </div>
+</div>
+<div id="container">
+    <div id="leftColumn">
+        <div id="sideMenu"></div>
+    </div>
+    <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="digital-identity-core::com.miteksystems.misnap.digitalidentity/MiSnapDigitalIdentityBridge///PointingToDeclaration//1564521644">
+  <div class="breadcrumbs"><a href="../../index.html">digital-identity-core</a><span class="delimiter">/</span><a href="../index.html">com.miteksystems.misnap.digitalidentity</a><span class="delimiter">/</span><span class="current">MiSnapDigitalIdentityBridge</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Mi</span><wbr><span>Snap</span><wbr><span>Digital</span><wbr><span>Identity</span><wbr><span><span>Bridge</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">MiSnapDigitalIdentityBridge</a></div><p class="paragraph">This is a singleton object that provides a bridge for configuring a <a href="../../../core/com.miteksystems.misnap.core/-mi-snap-settings/-use-case/-d-i-g-i-t-a-l_-i-d-e-n-t-i-t-y/index.html">com.miteksystems.misnap.core.MiSnapSettings.UseCase.DIGITAL_IDENTITY</a> session and to interact with the default workflow of the SDK on activity-based and fragment-based integrations.</p><p class="paragraph">Use this object to register the digital identity session configuration, register handlers and/or callbacks to advance the verification flow and to signal the SDK that a verification session has finalized.</p><p class="paragraph">NOTE: Custom UI/UX builders should use <a href="../-mi-snap-digital-identity-controller/index.html">MiSnapDigitalIdentityController</a> directly and do not need to use this object.</p><p class="paragraph">Usage:</p><ol><li><p class="paragraph">Create and set the <a href="configuration.html">configuration</a> to configure the digital identity workflow session, ensure to provide all the applicable required fields for your verification session.</p></li><li><p class="paragraph">Set the <a href="start-verification-handler.html">startVerificationHandler</a> implementation to receive the encrypted payload, which is part of the request body necessary to start a digital identity verification workflow through the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API. It is recommended to register this implementation in a component that can operate while the default workflow of the MiSnap SDK is active, e.g. the application class or other long-lived host under your control.</p></li><li><p class="paragraph">Register the <a href="on-verification-started.html">onVerificationStarted</a> callback to receive the <a href="../-digital-identity-verification-session/index.html">DigitalIdentityVerificationSession</a> object after the start verification handoff has completed and the verification is started. Use this callback as a signal to begin polling through the <code class="lang-kotlin">GET /api/verify/v2/eid/sessions/{sessionId}</code> API, the <a href="../-digital-identity-verification-session/index.html">DigitalIdentityVerificationSession</a> object contains useful information for polling handling.</p></li><li><p class="paragraph">Invoke <a href="finish-session.html">finishSession</a> to finalize the digital identity workflow session only after polling for through the <code class="lang-kotlin">GET /api/verify/v2/eid/sessions/{sessionId}</code> API has reached to a terminal state. The termination event will signal the SDK to finalize the session.</p></li><li><p class="paragraph">Call <a href="reset.html">reset</a> once the digital identity session is completed to ensure that the bridge is ready to handle a new digital identity session. If you need to re-configure the object and re-register the handlers/callbacks use <a href="clear.html">clear</a> instead.</p></li></ol><p class="paragraph">WARNING: because this is a singleton object that holds live configuration for a digital identity session it is recommended to always call <a href="reset.html">reset</a> before starting/configuring a new session.</p><h4 class="">Samples</h4><div class="sample-container"><pre><code class="runnablesample monospace block lang-kotlin" theme="idea">import android.app.Application
+import com.miteksystems.misnap.digitalidentity.DigitalIdentityConfiguration
+import com.miteksystems.misnap.digitalidentity.MiSnapDigitalIdentityBridge
+fun main() { 
+   //sampleStart 
+   /**
+ * This example assumes that you use an app server, which we call your backend, that routes the
+ * interaction between your app and the Mitek Identity Cloud API.
+ *
+ * This example demonstrates how to configure [MiSnapDigitalIdentityBridge] in your [Application].
+ * It is best suited for Activity-based and Fragment-based integrations that use the default MiSnap
+ * Digital Identity workflow. The Activity and Fragment samples in this package share this setup.
+ *
+ * Use it as a guide, and adapt it to your app's needs. It is not a required pattern. Register the
+ * bridge in a long-lived component such as [Application]. Do not rely on Activity or Fragment
+ * lifecycle for these callbacks, because that lifecycle can end while the session is still running.
+ *
+ * &gt; NOTE: This sample requires a backend and is not a runnable end-to-end integration.
+ *
+ * See the [Digital Identity integration section](documentation/activity_integration_guide.md#digital-identity)
+ * for context details.
+ *
+ * Steps:
+ * 1. Set [MiSnapDigitalIdentityBridge.configuration].
+ * 2. Set [MiSnapDigitalIdentityBridge.startVerificationHandler] to POST Start and return the raw
+ *    Start JSON. Do not start polling there.
+ * 3. Set [MiSnapDigitalIdentityBridge.onVerificationStarted] so you can start polling when the
+ *    provider verification opens (see [MySessionCoordinator]).
+ *
+ * See [com.miteksystems.misnap.examples.activity.MyRedirectActivity] for the
+ * redirect-return Activity.
+ */
+class MyApplication : Application() {
+
+    val mySessionCoordinator: MySessionCoordinator by lazy {
+        MySessionCoordinator()
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+
+        MiSnapDigitalIdentityBridge.configuration =
+            DigitalIdentityConfiguration().apply {
+                // Required for Redirect providers. Must match the redirect intent-filter.
+                redirectUri = REDIRECT_URI
+
+                // Optional: timeout for the Start handoff (milliseconds).
+                // startVerificationTimeoutMs = 60_000L
+
+                // Optional: filter the providers catalog by country codes.
+                // providerFilter = DigitalIdentityConfiguration.ProviderFilter().apply {
+                //     countries = listOf("nl")
+                // }
+            }
+
+        // POST Start with the SDK payload. Return the raw, unmodified Start JSON.
+        MiSnapDigitalIdentityBridge.startVerificationHandler = { payload -&gt;
+            mySessionCoordinator.start(payload)
+        }
+
+        // SDK launched Redirect / QR / Push. Start polling.
+        MiSnapDigitalIdentityBridge.onVerificationStarted = { session -&gt;
+            mySessionCoordinator.onVerificationStarted(session)
+        }
+    }
+
+    companion object {
+        // Must match the intent-filter on
+        // [com.miteksystems.misnap.examples.activity.DigitalIdentityRedirectActivity].
+        const val REDIRECT_URI = "yourapp://digitalidentity/redirect"
+    }
+} 
+   //sampleEnd
+}</code></pre></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,FUNCTION,PROPERTY">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="923171500%2FFunctions%2F1564521644" anchor-label="clear" id="923171500%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear.html"><span><span>clear</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="923171500%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword"></span><span class="token keyword">fun </span><a href="clear.html"><span class="token function">clear</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Clears the state and configuration of this object, including <a href="start-verification-handler.html">startVerificationHandler</a>, <a href="on-verification-started.html">onVerificationStarted</a>, and <a href="configuration.html">configuration</a>. After calling this function the object must be reconfigured and callbacks/handlers must be registered again. Use this function to free held resources and to re-configure from scratch for a new session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="195824438%2FFunctions%2F1564521644" anchor-label="finishSession" id="195824438%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="finish-session.html"><span>finish</span><wbr><span><span>Session</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="195824438%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword"></span><span class="token keyword">fun </span><a href="finish-session.html"><span class="token function">finishSession</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Signals the default SDK workflow that the digital identity session should finish.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="878352874%2FFunctions%2F1564521644" anchor-label="reset" id="878352874%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="reset.html"><span><span>reset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="878352874%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div></div><span class="token keyword"></span><span class="token keyword">fun </span><a href="reset.html"><span class="token function">reset</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Resets the state of this object to allow it to handle a new digital identity verification session while retaining the <a href="configuration.html">configuration</a>, <a href="start-verification-handler.html">startVerificationHandler</a>, and <a href="on-verification-started.html">onVerificationStarted</a>. It is recommended to call this function before starting a new session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="">Properties</h2>
+        <div class="table"><a data-name="-1955987421%2FProperties%2F1564521644" anchor-label="configuration" id="-1955987421%2FProperties%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="configuration.html"><span><span>configuration</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1955987421%2FProperties%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-volatile/index.html"><span class="token annotation builtin">Volatile</span></a></div></div><span class="token keyword"></span><span class="token keyword">var </span><a href="configuration.html">configuration</a><span class="token operator">: </span><a href="../-digital-identity-configuration/index.html">DigitalIdentityConfiguration</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Holds the configuration for digital identity flows. This configuration is considered live throughout the digital identity session flow and remains until <a href="clear.html">clear</a> is called or the property is reset.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1887184718%2FProperties%2F1564521644" anchor-label="onVerificationStarted" id="-1887184718%2FProperties%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-verification-started.html"><span>on</span><wbr><span>Verification</span><wbr><span><span>Started</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1887184718%2FProperties%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-volatile/index.html"><span class="token annotation builtin">Volatile</span></a></div></div><span class="token keyword"></span><span class="token keyword">var </span><a href="on-verification-started.html">onVerificationStarted</a><span class="token operator">: </span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../-digital-identity-verification-session/index.html">DigitalIdentityVerificationSession</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Callback invoked once the SDK has successfully processed the start verification session response forwarded from resolving <a href="start-verification-handler.html">startVerificationHandler</a>. It provides the <a href="../-digital-identity-verification-session/index.html">DigitalIdentityVerificationSession</a> with relevant information to start the polling process through the <code class="lang-kotlin">GET /api/verify/v2/eid/sessions/{sessionId}</code> API through your backend.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="879510868%2FProperties%2F1564521644" anchor-label="startVerificationHandler" id="879510868%2FProperties%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-verification-handler.html"><span>start</span><wbr><span>Verification</span><wbr><span><span>Handler</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="879510868%2FProperties%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-static/index.html"><span class="token annotation builtin">JvmStatic</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-volatile/index.html"><span class="token annotation builtin">Volatile</span></a></div></div><span class="token keyword"></span><span class="token keyword">var </span><a href="start-verification-handler.html">startVerificationHandler</a><span class="token operator">: </span><span class="token keyword">suspend </span><span class="token punctuation">(</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">A handler to receive an encrypted payload, which is a necessary input to start a digital identity verification session using the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API request and to forward the response plain JSON from the call to the SDK.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="footer">
+        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
+      </div>
+    </div>
+</div>
+</body>
+</html>
+

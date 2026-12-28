@@ -1,0 +1,605 @@
+<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MiSnapDigitalIdentityController</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script src="https://unpkg.com/kotlin-playground@1"></script><script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/jetbrains-mono.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<body>
+<div class="navigation-wrapper" id="navigation-wrapper">
+    <div id="leftToggler"><span class="icon-toggler"></span></div>
+    <div class="library-name">
+<a href="../../../index.html">
+<span>MiSnap SDK for Android</span>            </a>    </div>
+    <div>
+    </div>
+    <div class="pull-right d-flex">
+        <div class="filter-section" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active="" data-filter=":digital-identity-core:dokkaHtmlPartial/release">androidJvm</button>
+        </div>
+        <button id="theme-toggle-button"><span id="theme-toggle"></span></button>
+        <div id="searchBar"></div>
+    </div>
+</div>
+<div id="container">
+    <div id="leftColumn">
+        <div id="sideMenu"></div>
+    </div>
+    <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="digital-identity-core::com.miteksystems.misnap.digitalidentity/MiSnapDigitalIdentityController///PointingToDeclaration//1564521644">
+  <div class="breadcrumbs"><a href="../../index.html">digital-identity-core</a><span class="delimiter">/</span><a href="../index.html">com.miteksystems.misnap.digitalidentity</a><span class="delimiter">/</span><span class="current">MiSnapDigitalIdentityController</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Mi</span><wbr><span>Snap</span><wbr><span>Digital</span><wbr><span>Identity</span><wbr><span><span>Controller</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">MiSnapDigitalIdentityController</a></div><p class="paragraph">Entry point for custom digital identity verification flows: validates providers and user data inputs, builds the encrypted start-session payload, and parses the start-session response.</p><p class="paragraph">Usage</p><ol><li><p class="paragraph">Create an instance of this controller through the <a href="-companion/create.html">MiSnapDigitalIdentityController.create</a> factory method and provide a <a href="../-digital-identity-configuration/index.html">DigitalIdentityConfiguration</a> object with the session configuration. Handle the <a href="-create-result/index.html">CreateResult</a> results and grab the configured controller instance from <a href="-create-result/-success/controller.html">CreateResult.Success.controller</a> or handle the errors.</p></li><li><p class="paragraph">Call <a href="get-providers.html">getProviders</a> to get the filtered list of providers supported by the SDK. Use the list of providers to display them on screen for selection. Call <a href="get-provider.html">getProvider</a> to obtain the details of a specific provider from the configured list.</p></li><li><p class="paragraph">Call <a href="is-provider-supported.html">isProviderSupported</a> to ensure that a selected provider is supported by the SDK and the configuration of the session before starting a verification process.</p></li><li><p class="paragraph">Verify the target <a href="../-digital-identity-provider/-user-data-requirements/index.html">DigitalIdentityProvider.UserDataRequirements</a> and display the appropriate UI/UX to collect the user data input. Use the <a href="validate-user-data-field.html">validateUserDataField</a> function to validate the user input of a single target field for real-time validation in isolation(no cross-field validations).</p></li><li><p class="paragraph">Once the user data input is collected(if any), call <a href="get-verification-session-start-payload.html">getVerificationSessionStartPayload</a> to validate the full user data input including cross-field validations. Handle the <a href="-start-payload-result/index.html">StartPayloadResult</a> results and grab the <a href="-start-payload-result/-success/encrypted-payload.html">StartPayloadResult.Success.encryptedPayload</a> to use as part of the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API request body, else handle the user input errors from <a href="-start-payload-result/-failure/index.html">StartPayloadResult.Failure</a> to drive the next steps.</p></li><li><p class="paragraph">Once a digital verification session has started through the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API call, forward the plain JSON body response to <a href="get-verification-session-data.html">getVerificationSessionData</a>. Handle the <a href="-session-data-result/index.html">SessionDataResult</a> results and grab the verification session details from <a href="-session-data-result/-success/verification-session.html">SessionDataResult.Success.verificationSession</a> , else handle the errors to drive the next steps.</p></li><li><p class="paragraph">Use the resulting <a href="../-digital-identity-verification-session/index.html">DigitalIdentityVerificationSession</a> to drive the user through the appropriate verification mechanism according to the <a href="../-digital-identity-verification-session/flow-type.html">DigitalIdentityVerificationSession.flowType</a> and <a href="../-digital-identity-verification-session/-flow-details/index.html">DigitalIdentityVerificationSession.FlowDetails</a>, e.g. displaying custom tabs for a <a href="../-digital-identity-provider/-flow-type/-r-e-d-i-r-e-c-t/index.html">DigitalIdentityProvider.FlowType.REDIRECT</a>, starting an intent to a wallet app for a <a href="../-digital-identity-provider/-flow-type/-q-r/index.html">DigitalIdentityProvider.FlowType.QR</a> or presenting the available context information on screen for a <a href="../-digital-identity-provider/-flow-type/-p-u-s-h/index.html">DigitalIdentityProvider.FlowType.PUSH</a>.</p></li><li><p class="paragraph">Once the user has been routed to the appropriate verification method, poll for results using the <code class="lang-kotlin">GET /api/verify/v2/eid/sessions/{sessionId}</code> API with the <a href="../-digital-identity-verification-session/session-id.html">DigitalIdentityVerificationSession.sessionId</a> parameter until you reach a terminal result, then using the same parameter recover the verification results with <code class="lang-kotlin">POST /api/verify/v2/eid/sessions/{sessionId}/userinfo</code>.</p></li></ol><p class="paragraph">WARNING: Use one controller instance for exactly one verification session to keep MiBI data accurate and scoped to the session. For custom UI/UX integrations it is recommended to manage the MiBI data session outside of the lifecycle of this controller.</p><h4 class="">Samples</h4><div class="sample-container"><pre><code class="runnablesample monospace block lang-kotlin" theme="idea">import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.browser.customtabs.CustomTabsIntent
+import com.miteksystems.misnap.apputil.LicenseFetcher
+import com.miteksystems.misnap.core.MiSnapSettings
+import com.miteksystems.misnap.digitalidentity.DigitalIdentityConfiguration
+import com.miteksystems.misnap.digitalidentity.DigitalIdentityProvider
+import com.miteksystems.misnap.digitalidentity.DigitalIdentityVerificationSession
+import com.miteksystems.misnap.digitalidentity.MiSnapDigitalIdentityController
+fun main() { 
+   //sampleStart 
+   /**
+ * This example assumes that you use an app server, which we call your backend, that routes the
+ * interaction between your app and the Mitek Identity Cloud API.
+ *
+ * This example demonstrates a direct integration with MiSnap SDK's Digital Identity controller,
+ * this type of integration is best suited for developers that want to build their own Digital
+ * Identity screens (providers list, user data form and waiting screen).
+ *
+ * The MiSnap SDK reads the providers list, validates the user data, builds the encrypted data to
+ * start the verification and reads the start verification response. It makes no network calls.
+ * Your app builds the screens, talks to your backend, opens the provider's web page or app (E.g. wallet), and
+ * checks the session status until the session ends.
+ *
+ * NOTE: This example cannot run a session on its own, a real session also needs your backend and
+ *  the screens you build.
+ *
+ * Steps:
+ * 1. Create the controller with the providers list returned by your backend.
+ * 2. Show the providers the user can choose from.
+ * 3. When the user picks a provider, collect the data it requires.
+ * 4. Build the encrypted data and send it to your backend to start the verification.
+ * 5. Read the start verification response.
+ * 6. Open the provider's web page or app, or show the Push code.
+ * 7. Check the session status through your backend until the session ends.
+ * 8. Handle the end of the session.
+ *
+ * Redirect flows: declare an `intent-filter` for [REDIRECT_URI] on the Activity that shows your
+ * waiting screen. It **must** bring that Activity back without recreating it, so your waiting
+ * screen and the local MiSnap session it holds keep running.
+ *
+ * &gt; NOTE: "MiSnap session" here means the local [MiSnapDigitalIdentityController] and
+ * &gt; [DigitalIdentityVerificationSession] in your app, not the verification session on your
+ * &gt; backend. Recreating the Activity does not cancel or break the backend session, but it does
+ * &gt; drop your controller, session object, and status checks.
+ *
+ * One way is a `launchMode` such as `singleTop` or similar:
+ *
+ * ```xml
+ * &lt;activity
+ *     android:name=".science.MyDigitalIdentityVerification"
+ *     android:exported="true"
+ *     android:launchMode="singleTop"&gt;
+ *     &lt;intent-filter&gt;
+ *         &lt;action android:name="android.intent.action.VIEW" /&gt;
+ *         &lt;category android:name="android.intent.category.DEFAULT" /&gt;
+ *         &lt;category android:name="android.intent.category.BROWSABLE" /&gt;
+ *         &lt;data
+ *             android:scheme="yourapp"
+ *             android:host="digitalidentity"
+ *             android:path="/redirect" /&gt;
+ *     &lt;/intent-filter&gt;
+ * &lt;/activity&gt;
+ * ```
+ *
+ * NOTE: Ensure that the provided license has all the necessary features enabled for the target
+ *  MiSnap session.
+ */
+class MyDigitalIdentityVerification : AppCompatActivity() {
+
+    /**
+     * Fetch the Misnap SDK license.
+     * Good practice: Handle the license in a way that it is remotely updatable.
+     */
+    private val license by lazy {
+        LicenseFetcher.fetch()
+    }
+
+    /**
+     * Use one controller for exactly one verification session.
+     *
+     * Good practice: keep the controller, the session and your status checks in a ViewModel.
+     * A ViewModel survives configuration changes and stays alive while the user is on the provider's
+     * page or app. It is cleared only when this Activity finishes, for example when the user
+     * goes back and leaves the verification, which is usually when you want to stop the session.
+     *
+     * Use an application-scoped object instead if your screens span more than one Activity, or
+     * if your status checks must keep running after this Activity finishes.
+     */
+    private var controller: MiSnapDigitalIdentityController? = null
+
+    /**
+     * The verification that is running now.
+     */
+    private var session: DigitalIdentityVerificationSession? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Replace with your screens. Get the providers list from your backend, then call
+        // createController(providersJson) .
+        handleRedirect(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleRedirect(intent)
+    }
+
+    /**
+     * Step 1: Create the controller with the providers list returned by your backend.
+     */
+    private fun createController(providersJson: String) {
+        val configuration = DigitalIdentityConfiguration().apply {
+            providers = providersJson
+            // Required when the providers list has Redirect providers.
+            redirectUri = REDIRECT_URI
+            // Optionally filter the providers by country.
+            // providerFilter = DigitalIdentityConfiguration.ProviderFilter().apply {
+            //     countries = listOf("nl")
+            // }
+        }
+
+        // Set up the MiSnapSettings use case
+        val misnapSettings = MiSnapSettings(MiSnapSettings.UseCase.DIGITAL_IDENTITY, license)
+
+        controller = when (
+            val result = MiSnapDigitalIdentityController.create(this, configuration, misnapSettings)
+        ) {
+            is MiSnapDigitalIdentityController.CreateResult.Success -&gt; result.controller
+            is MiSnapDigitalIdentityController.CreateResult.Failure -&gt; {
+                when (result) {
+                    /**
+                     * NOTE: This example groups the errors for convenience, however it is not
+                     * required to follow the same pattern.
+                     */
+
+                    // Providers list returned by your backend.
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.MissingProviders,
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.ProvidersParsing,
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.InvalidProviders,
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.EmptyProviders -&gt; {
+                        // Check the providers list and the providerFilter.
+                    }
+
+                    // Redirect URI.
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.MissingRedirectUri,
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.InvalidRedirectUri -&gt; {
+                        // Check redirectUri. It must match your redirect intent-filter.
+                    }
+
+                    // Other errors.
+                    is MiSnapDigitalIdentityController.CreateResult.Failure.LibraryLoad -&gt; {
+                        // Handle accordingly.
+                    }
+                }
+                null
+            }
+        }
+    }
+
+    /**
+     * Step 2: Show the providers the user can choose from.
+     */
+    private fun showProviders(controller: MiSnapDigitalIdentityController) {
+        // Show the providers from controller.getProviders(). See DigitalIdentityProvider for the
+        // available properties. Keep provider.id to know which provider the user chose.
+    }
+
+    /**
+     * Step 3: Called when the user chose a provider.
+     *
+     * Some providers need extra data from the user (for example a document number) before the
+     * verification can start. Others need nothing.
+     */
+    private fun onProviderSelected(controller: MiSnapDigitalIdentityController, providerId: String) {
+
+        val requirements = controller.getProvider(providerId)?.userDataRequirements
+        if (requirements == null || requirements.fields.isEmpty()) {
+            // This provider needs no data from the user, so start the verification right away.
+            startVerification(controller, providerId, emptyMap())
+            return
+        }
+
+        // Give the user the capability to enter the required data for each field from requirements.fields
+        // Each field provides information about its type and allowed values. See
+        // DigitalIdentityProvider.UserDataRequirements.Field.
+    }
+
+    /**
+     * Optionally: Check one field value while the user types.
+     */
+    private fun onFieldChanged(
+        controller: MiSnapDigitalIdentityController,
+        field: DigitalIdentityProvider.UserDataRequirements.Field,
+        value: String,
+    ) {
+        val error = controller.validateUserDataField(field, value)
+        if (error == null) {
+            // The value is valid.
+        } else {
+            // Show an error on this input, based on error.reason (for example the value is empty
+            // or does not match the expected format).
+        }
+    }
+
+    /**
+     * Step 4: Build the encrypted data and send it to your backend to start the verification.
+     *
+     * Call this once the user has entered all the data. All the values are checked together here,
+     * including the rules between fields (for example "fill in field A or field B").
+     *
+     * Put in [userData] only the fields the user filled in, keyed by field key. Every value you
+     * pass is checked, so an empty value for an optional field is reported as an error.
+     */
+    private fun startVerification(
+        controller: MiSnapDigitalIdentityController,
+        providerId: String,
+        userData: Map&lt;String, Any&gt;,
+    ) {
+        when (val result = controller.getVerificationSessionStartPayload(providerId, userData)) {
+            is MiSnapDigitalIdentityController.StartPayloadResult.Success -&gt; {
+                // Send result.encryptedPayload to your backend. Your backend must call the Mitek
+                // Identity Cloud API Start endpoint and return that
+                // Start response body unchanged to onStartVerificationResponse.
+            }
+            is MiSnapDigitalIdentityController.StartPayloadResult.Failure.InvalidUserData -&gt; {
+                // Some values are missing or invalid. result.errors lists all the problems
+                // together, so you can show them to the user.
+            }
+            is MiSnapDigitalIdentityController.StartPayloadResult.Failure -&gt; {
+                // The provider cannot start a session. See
+                // MiSnapDigitalIdentityController.StartPayloadResult.Failure for each case.
+            }
+        }
+    }
+
+    /**
+     * Step 5: Read the start verification response, then send the user to the provider to verify
+     * (see [openProvider]) and start checking the session status.
+     *
+     * Pass the Mitek Identity Cloud API Start response JSON exactly as your backend received it.
+     * If your backend reshapes that body, [getVerificationSessionData] cannot parse it and the
+     * session cannot continue.
+     */
+    private fun onStartVerificationResponse(responseJson: String) {
+        when (val result = controller?.getVerificationSessionData(responseJson)) {
+            is MiSnapDigitalIdentityController.SessionDataResult.Success -&gt; {
+                // The verification session has started: it is time to send the user to the provider and to
+                // start checking the session status.
+                session = result.verificationSession
+                // Show your waiting screen.
+                if (openProvider(result.verificationSession)) {
+                    startStatusChecks(result.verificationSession)
+                } else {
+                    // The user cannot reach the provider. Handle the issue accordingly, E.g. close
+                    // your waiting screen and tell the user.
+                    session = null
+                }
+            }
+            is MiSnapDigitalIdentityController.SessionDataResult.Failure, null -&gt; {
+                // The response cannot be used to continue. See
+                // MiSnapDigitalIdentityController.SessionDataResult.Failure for each case.
+            }
+        }
+    }
+
+    /**
+     * Step 6: Open the provider's web page or app, or show the Push code.
+     *
+     * @return `true` when the user can continue with the provider, `false` otherwise.
+     */
+    private fun openProvider(session: DigitalIdentityVerificationSession): Boolean =
+        try {
+            when (val details = session.flowDetails) {
+                is DigitalIdentityVerificationSession.FlowDetails.Redirect -&gt; {
+                    val uri = details.toRedirectUri()
+                    if (uri != null) {
+                        // Open the URI in web, E.g. a Custom Tab
+                        CustomTabsIntent.Builder().build().launchUrl(this, uri)
+                    }
+                    uri != null
+                }
+                is DigitalIdentityVerificationSession.FlowDetails.Qr -&gt; {
+                    val uri = details.toDeepLinkUri()
+                    if (uri != null) {
+                        // Open the URI in another app, E.g. a Wallet
+                        startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    }
+                    uri != null
+                }
+                is DigitalIdentityVerificationSession.FlowDetails.Push -&gt; {
+                    // Show details.verificationCode on your waiting screen, when present.
+                    true
+                }
+            }
+        } catch (e: ActivityNotFoundException) {
+            // No browser or provider app can open the URI.
+            false
+        }
+
+    /**
+     * Step 7: Check the session status through your backend until the session ends.
+     */
+    private fun startStatusChecks(session: DigitalIdentityVerificationSession) {
+        // Replace with your implementation. Suggestions:
+        // - Ask your backend for the status of session.sessionId every session.polling.intervalMs,
+        //   and wait one interval before the first check. session.polling may be missing, if so use
+        //   your own fallback values.
+        // - AWAITING_USER_ACTION, AUTHENTICATING, PROCESSING or UNKNOWN: the session is still
+        //   running, check again later.
+        // - COMPLETED, FAILED, EXPIRED or CANCELLED: the session ended, stop checking and call
+        //   onSessionEnded.
+        // - If a check fails (for example, no network), the session is still running, check again
+        //   at the next interval.
+        // - Stop after session.polling.maxDurationMs without a terminal status and close your waiting
+        //   screen.
+        // - The user is often in the provider's page or app while you check, so your app may be in
+        //   the background.
+    }
+
+    /**
+     * Call this when the user abandons the verification before the session ends, for example from
+     * a Cancel action.
+     *
+     * The important work is to stop your status checks. Clearing [controller] and [session] here
+     * only matters when they live outside this Activity (ViewModel or application-scoped object).
+     * If they are fields on this Activity and Back finishes it, they are already gone with the
+     * Activity instance.
+     */
+    private fun onUserAbandonedVerification() {
+        // Stop your status checks.
+        // If the controller and session live outside this Activity, clear them for the next session.
+    }
+
+    /**
+     * Step 8: Handle the end of the session.
+     *
+     * In a Redirect flow the provider's page may still be open when the session ends. One option
+     * is to wait until the redirect brings the user back (see [handleRedirect]) before you show
+     * the result.
+     */
+    private fun onSessionEnded(status: DigitalIdentityVerificationSession.Status) {
+        // Close your waiting screen.
+        if (status == DigitalIdentityVerificationSession.Status.COMPLETED) {
+            // Request User Info end-point through your backend for session?.sessionId and show the verified
+            // user data.
+        } else {
+            // The user was not verified.
+        }
+        // Create a new controller for the next session.
+        controller = null
+        session = null
+    }
+
+    /**
+     * Called when the provider's web page sends the user back to [REDIRECT_URI].
+     */
+    private fun handleRedirect(intent: Intent?) {
+        val isRedirectReturn = intent?.action == Intent.ACTION_VIEW &amp;&amp;
+            intent.data?.toString()?.startsWith(REDIRECT_URI) == true
+        if (!isRedirectReturn) {
+            return
+        }
+        // Ignore any query parameters on the redirect URI. Only your backend's polling decides the
+        // outcome of the session.
+        // Do not start a new session here. Your waiting screen and status checks keep running.
+        // If the session already ended, keep showing your current screen.
+    }
+
+    companion object {
+        const val REDIRECT_URI = "yourapp://digitalidentity/redirect"
+    }
+} 
+   //sampleEnd
+}</code></pre></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,FUNCTION,PROPERTY">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="">Types</h2>
+        <div class="table"><a data-name="1727719341%2FClasslikes%2F1564521644" anchor-label="Companion" id="1727719341%2FClasslikes%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1727719341%2FClasslikes%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2122597392%2FClasslikes%2F1564521644" anchor-label="CreateResult" id="2122597392%2FClasslikes%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-create-result/index.html"><span>Create</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2122597392%2FClasslikes%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-create-result/index.html">CreateResult</a></div><div class="brief "><p class="paragraph">Represents the result of the initialization of a <a href="index.html">MiSnapDigitalIdentityController</a> instance through the <a href="-companion/create.html">MiSnapDigitalIdentityController.create</a> factory method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2062712772%2FClasslikes%2F1564521644" anchor-label="SessionDataResult" id="-2062712772%2FClasslikes%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-session-data-result/index.html"><span>Session</span><wbr><span>Data</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2062712772%2FClasslikes%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-session-data-result/index.html">SessionDataResult</a></div><div class="brief "><p class="paragraph">Results of validating and processing the start verification session response from the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API through <a href="get-verification-session-data.html">MiSnapDigitalIdentityController.getVerificationSessionData</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-899912128%2FClasslikes%2F1564521644" anchor-label="StartPayloadResult" id="-899912128%2FClasslikes%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-start-payload-result/index.html"><span>Start</span><wbr><span>Payload</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-899912128%2FClasslikes%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-start-payload-result/index.html">StartPayloadResult</a></div><div class="brief "><p class="paragraph">Represents the result of processing the user input data for a provider to build an encrypted payload for starting a digital identity verification session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="-1777505083%2FFunctions%2F1564521644" anchor-label="getProvider" id="-1777505083%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-provider.html"><span>get</span><wbr><span><span>Provider</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1777505083%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="get-provider.html"><span class="token function">getProvider</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">providerId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-digital-identity-provider/index.html">DigitalIdentityProvider</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the <a href="../-digital-identity-provider/index.html">DigitalIdentityProvider</a> for <a href="get-provider.html">providerId</a> from this controller's providers catalog, or <code class="lang-kotlin">null</code> when no provider with that id is present. If the provider is not found, it can't be used within this controller.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="179264520%2FFunctions%2F1564521644" anchor-label="getProviders" id="179264520%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-providers.html"><span>get</span><wbr><span><span>Providers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="179264520%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="get-providers.html"><span class="token function">getProviders</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../-digital-identity-provider/index.html">DigitalIdentityProvider</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the list of <a href="../-digital-identity-provider/index.html">DigitalIdentityProvider</a> available as per the configuration of this controller.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1525620705%2FFunctions%2F1564521644" anchor-label="getVerificationSessionData" id="-1525620705%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-verification-session-data.html"><span>get</span><wbr><span>Verification</span><wbr><span>Session</span><wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1525620705%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="get-verification-session-data.html"><span class="token function">getVerificationSessionData</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sessionStartResponse<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-session-data-result/index.html">MiSnapDigitalIdentityController.SessionDataResult</a></div><div class="brief "><p class="paragraph">Validates the verification session response from the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API and returns the necessary session details to handle the verification flow.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1313573997%2FFunctions%2F1564521644" anchor-label="getVerificationSessionStartPayload" id="-1313573997%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-verification-session-start-payload.html"><span>get</span><wbr><span>Verification</span><wbr><span>Session</span><wbr><span>Start</span><wbr><span><span>Payload</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1313573997%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword"></span><span class="token keyword">fun </span><a href="get-verification-session-start-payload.html"><span class="token function">getVerificationSessionStartPayload</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">providerId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">userData<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyMap()</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-start-payload-result/index.html">MiSnapDigitalIdentityController.StartPayloadResult</a></div><div class="brief "><p class="paragraph">Validates optional user data for the target <a href="get-verification-session-start-payload.html">providerId</a> and builds the encrypted payload for starting a digital identity verification through the <code class="lang-kotlin">POST /api/verify/v2/eid/start</code> API.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1981145873%2FFunctions%2F1564521644" anchor-label="isProviderSupported" id="1981145873%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-provider-supported.html"><span>is</span><wbr><span>Provider</span><wbr><span><span>Supported</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1981145873%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="is-provider-supported.html"><span class="token function">isProviderSupported</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">providerId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Verifies if a provider is supported by the SDK and ready for starting a session with the current configuration, this includes the validation of <a href="../-digital-identity-configuration/redirect-uri.html">DigitalIdentityConfiguration.redirectUri</a> if the provider requires it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1701753882%2FFunctions%2F1564521644" anchor-label="validateUserDataField" id="-1701753882%2FFunctions%2F1564521644" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release"></a>
+          <div class="table-row" data-filterable-current=":digital-identity-core:dokkaHtmlPartial/release" data-filterable-set=":digital-identity-core:dokkaHtmlPartial/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="validate-user-data-field.html"><span>validate</span><wbr><span>User</span><wbr><span>Data</span><wbr><span><span>Field</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1701753882%2FFunctions%2F1564521644"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":digital-identity-core:dokkaHtmlPartial/release"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="validate-user-data-field.html"><span class="token function">validateUserDataField</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">field<span class="token operator">: </span><a href="../-digital-identity-provider/-user-data-requirements/-field/index.html">DigitalIdentityProvider.UserDataRequirements.Field</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-user-data-field-error/index.html">UserDataFieldError</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Validates a single user data <a href="validate-user-data-field.html">field</a> value for input correctness in isolation. This method does not make a distinction on optional fields, and it's going to validate them with the applicable rules, e.g. if an optional field is evaluated with an empty value, it will return <a href="../-user-data-field-error/-reason/-b-l-a-n-k/index.html">UserDataFieldError.Reason.BLANK</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="footer">
+        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
+      </div>
+    </div>
+</div>
+</body>
+</html>
+
